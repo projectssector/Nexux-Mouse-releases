@@ -7,9 +7,9 @@ Download `NexuxMouse-Setup-x.y.z.exe` from the [latest release](https://github.c
 The setup is not code-signed, so SmartScreen may warn: More info > Run anyway.
 Update: run the newer setup. Uninstall: Settings > Apps > Nexux Mouse.
 
-## Linux (x86_64, X11/Xorg session, not Wayland)
+## Linux (x86_64)
 
-Ubuntu 25.10 and newer have no Xorg session for GNOME. Install an X11 desktop first (e.g. `sudo apt install xfce4`) and pick it on the login screen.
+Built for X11. On Wayland (the Ubuntu default) it runs through XWayland: controlling the Linux PC from the other one works best; its own mouse and keyboard may not cross over native Wayland windows.
 
 Install, and update later (same command):
 

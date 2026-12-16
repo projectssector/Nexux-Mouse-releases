@@ -1,5 +1,5 @@
 #!/bin/sh
-# Nexux Mouse for Linux (x86_64, X11 session): Ubuntu, Mint, Kali, Debian, Arch, Fedora.
+# Nexux Mouse for Linux (x86_64, X11; limited on Wayland): Ubuntu, Mint, Kali, Debian, Arch, Fedora.
 # DESTDIR=dir and NEXUX_TARBALL=file install a local build into a test folder (no root, no packages).
 set -eu
 
@@ -102,8 +102,7 @@ EOF
     else
         echo "Installed. Start it from your app menu or run: nexux-mouse (it also starts at every sign-in)."
     fi
-    [ "${XDG_SESSION_TYPE:-}" != wayland ] || echo "nexux: you are on Wayland, where the app does not run yet. Log out and pick an X11 (Xorg) session."
-    [ "${XDG_SESSION_TYPE:-}" != wayland ] || echo "nexux: Ubuntu 25.10+ has none for GNOME. Install one first, for example: sudo apt install xfce4"
+    [ "${XDG_SESSION_TYPE:-}" != wayland ] || echo "nexux: on Wayland the app runs through XWayland. Controlling this PC from the other one works best."
 }
 
 main "$@"
