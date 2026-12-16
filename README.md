@@ -22,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/projectssector/Nexux-Mouse-releases
 ```
 
 ## First run
-1. Start it on both PCs.
-2. Type one PC's pairing code into the other and press Save.
-3. Click the other PC under "Nearby devices" and choose which side its screen is on.
-4. Push the mouse through that edge. Ctrl+Alt+Esc brings it back.
+1. Start it on both PCs (same version on each).
+2. Type one PC's pairing code into the other and press Save. They then connect by themselves: over the network cable when it is plugged in, over Wi-Fi otherwise.
+3. Under "Screens", drag the other PC's screens to where it really sits.
+4. Push the mouse through the edge where they touch. Ctrl+Alt+Esc brings it back.

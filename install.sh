@@ -18,12 +18,12 @@ die() { echo "nexux: $*" >&2; exit 1; }
 deps() {
     if command -v apt-get >/dev/null; then
         apt-get update </dev/null || true
-        apt-get install -y libx11-6 libxtst6 libice6 libsm6 libfontconfig1 fontconfig fonts-dejavu-core </dev/null
+        apt-get install -y libx11-6 libxtst6 libxrandr2 libice6 libsm6 libfontconfig1 fontconfig fonts-dejavu-core </dev/null
     elif command -v pacman >/dev/null; then
-        pacman -S --needed --noconfirm libx11 libxtst libice libsm fontconfig ttf-dejavu </dev/null ||
+        pacman -S --needed --noconfirm libx11 libxtst libxrandr libice libsm fontconfig ttf-dejavu </dev/null ||
             die "pacman failed. Update the system first (sudo pacman -Syu), then run this again."
     elif command -v dnf >/dev/null; then
-        dnf install -y libX11 libXtst libICE libSM fontconfig dejavu-sans-fonts </dev/null
+        dnf install -y libX11 libXtst libXrandr libICE libSM fontconfig dejavu-sans-fonts </dev/null
     else
         echo "nexux: unknown package manager. Install libX11, libXtst, libICE, libSM and fontconfig yourself."
     fi
