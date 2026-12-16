@@ -9,6 +9,8 @@ Update: run the newer setup. Uninstall: Settings > Apps > Nexux Mouse.
 
 ## Linux (x86_64, X11/Xorg session, not Wayland)
 
+Ubuntu 25.10 and newer have no Xorg session for GNOME. Install an X11 desktop first (e.g. `sudo apt install xfce4`) and pick it on the login screen.
+
 Install, and update later (same command):
 
 ```sh

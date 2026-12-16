@@ -18,12 +18,12 @@ die() { echo "nexux: $*" >&2; exit 1; }
 deps() {
     if command -v apt-get >/dev/null; then
         apt-get update </dev/null || true
-        apt-get install -y libx11-6 libxtst6 libxrandr2 libice6 libsm6 libfontconfig1 fontconfig fonts-dejavu-core </dev/null
+        apt-get install -y libnotify-bin libx11-6 libxtst6 libxrandr2 libice6 libsm6 libfontconfig1 fontconfig fonts-dejavu-core </dev/null
     elif command -v pacman >/dev/null; then
-        pacman -S --needed --noconfirm libx11 libxtst libxrandr libice libsm fontconfig ttf-dejavu </dev/null ||
+        pacman -S --needed --noconfirm libnotify libx11 libxtst libxrandr libice libsm fontconfig ttf-dejavu </dev/null ||
             die "pacman failed. Update the system first (sudo pacman -Syu), then run this again."
     elif command -v dnf >/dev/null; then
-        dnf install -y libX11 libXtst libXrandr libICE libSM fontconfig dejavu-sans-fonts </dev/null
+        dnf install -y libnotify libX11 libXtst libXrandr libICE libSM fontconfig dejavu-sans-fonts </dev/null
     else
         echo "nexux: unknown package manager. Install libX11, libXtst, libICE, libSM and fontconfig yourself."
     fi
@@ -102,7 +102,8 @@ EOF
     else
         echo "Installed. Start it from your app menu or run: nexux-mouse (it also starts at every sign-in)."
     fi
-    [ "${XDG_SESSION_TYPE:-}" != wayland ] || echo "nexux: you are on Wayland. Log out and pick an Xorg session, or the app will not run."
+    [ "${XDG_SESSION_TYPE:-}" != wayland ] || echo "nexux: you are on Wayland, where the app does not run yet. Log out and pick an X11 (Xorg) session."
+    [ "${XDG_SESSION_TYPE:-}" != wayland ] || echo "nexux: Ubuntu 25.10+ has none for GNOME. Install one first, for example: sudo apt install xfce4"
 }
 
 main "$@"
