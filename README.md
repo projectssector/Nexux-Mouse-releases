@@ -20,6 +20,8 @@ irm https://raw.githubusercontent.com/projectssector/Nexux-Mouse-releases/main/i
 **Admin windows, UAC prompts and the lock screen** work with "Start with Windows" ticked in the setup (the default).
 Pairing and settings need an administrator: press "Unlock" in the window. The paired PC is effectively an administrator of this one, so pair only PCs you control. Ctrl+Alt+Del is not sent.
 
+**LAN cable:** two PCs joined by a cable connect by themselves, without pairing. Any PC running Nexux Mouse on that cable is trusted like a paired PC, so it is effectively an administrator of this one.
+
 ## Linux (x86_64)
 
 Built for X11. On Wayland (the Ubuntu default) it runs through XWayland: controlling the Linux PC from the other one works best; its own mouse and keyboard may not cross over native Wayland windows.
