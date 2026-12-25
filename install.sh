@@ -10,7 +10,7 @@ BIN=$ROOT/usr/local/bin/nexux-mouse
 MENU=$ROOT/usr/share/applications/nexux-mouse.desktop
 AUTOSTART=$ROOT/etc/xdg/autostart/nexux-mouse.desktop
 ICON=$ROOT/usr/share/pixmaps/nexux-mouse.png
-LAN="192.168.0.0/16 10.0.0.0/8 172.16.0.0/12"
+LAN="192.168.0.0/16 10.0.0.0/8 172.16.0.0/12 169.254.0.0/16 fe80::/10"
 
 die() { echo "nexux: $*" >&2; exit 1; }
 
