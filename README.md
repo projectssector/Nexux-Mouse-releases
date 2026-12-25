@@ -7,6 +7,16 @@ Download `NexuxMouse-Setup-x.y.z.exe` from the [latest release](https://github.c
 The setup is not code-signed, so SmartScreen may warn: More info > Run anyway.
 Update: run the newer setup. Uninstall: Settings > Apps > Nexux Mouse.
 
+Or from PowerShell:
+
+```powershell
+# install, and update later (same command)
+irm https://raw.githubusercontent.com/projectssector/Nexux-Mouse-releases/main/install.ps1 | iex
+
+# uninstall
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/projectssector/Nexux-Mouse-releases/main/install.ps1))) -Uninstall
+```
+
 ## Linux (x86_64)
 
 Built for X11. On Wayland (the Ubuntu default) it runs through XWayland: controlling the Linux PC from the other one works best; its own mouse and keyboard may not cross over native Wayland windows.
